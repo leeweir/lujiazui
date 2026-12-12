@@ -7,28 +7,28 @@
     <title>上海陆家嘴 · 晴昼、蓝调与绘夏</title>
     <meta
       name="description"
-      content="从北外滩望向东方明珠，沿环形天桥漫步，再从上海中心俯瞰陆家嘴。在晴昼、蓝调夜景与二次元绘夏之间切换，探索二十二处三维视角，或观看三部一分钟短片。"
+      content="透过环球金融中心的天窗看东方明珠，沿黄浦江游览陆家嘴、外滩和苏州河口。在晴昼、蓝调夜景与二次元绘夏之间切换，探索三十四处三维视角，或观看三部一分钟短片。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="上海陆家嘴 · 晴昼、蓝调与绘夏" />
     <meta
       property="og:description"
-      content="在环形天桥与行人擦肩，跟着出租车穿过陆家嘴，再飞往上海中心塔冠。"
+      content="穿过陆家嘴，近看环球金融中心的双弧幕墙、外滩的海关大钟和苏州河口的外白渡桥。"
     />
     <meta property="og:url" content="https://leeweir.github.io/lujiazui/" />
-    <meta property="og:image" content="https://leeweir.github.io/lujiazui/cover.jpg" />
+    <meta property="og:image" content="https://leeweir.github.io/lujiazui/cover.jpg?v=banks1" />
     <link rel="icon" type="image/svg+xml" href="./skyline.svg" />
     <link
       rel="preload"
       as="image"
-      href="./portrait.webp"
+      href="./portrait.webp?v=banks1"
       media="(max-aspect-ratio: 5/6)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
-      href="./stills/bund.webp"
+      href="./stills/bund.webp?v=banks1"
       media="(min-aspect-ratio: 5/6)"
       fetchpriority="high"
     />
@@ -47,19 +47,19 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-BqqLpjgr.js"></script>
+    <script type="module" crossorigin src="./assets/index-CaV9FHSZ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BSM92JV7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cx5nu5aJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-iGCiLCYL.css">
   </head>
   <body data-mode="orbit" data-state="loading" data-light="day">
     <main id="city" aria-label="上海陆家嘴三维城市">
       <canvas id="stage" aria-label="三维实景，拖动转动视角，双指或滚轮缩放" tabindex="0"></canvas>
       <picture
-        ><source id="portrait" srcset="./portrait.webp" media="(max-aspect-ratio: 5/6)" />
+        ><source id="portrait" srcset="./portrait.webp?v=banks1" media="(max-aspect-ratio: 5/6)" />
         <img
           fetchpriority="high"
           id="poster"
-          src="./stills/bund.webp"
+          src="./stills/bund.webp?v=banks1"
           alt="外滩望向陆家嘴，东方明珠和三座摩天楼倒映在黄浦江上"
       /></picture>
       <video
@@ -67,8 +67,8 @@
         playsinline
         webkit-playsinline
         preload="none"
-        poster="./stills/bund.webp"
-        aria-label="晴昼，十四个镜头的一分钟无对白短片"
+        poster="./stills/bund.webp?v=banks1"
+        aria-label="晴昼，十八个镜头的一分钟无对白短片"
       ></video>
       <div id="vignette"></div>
       <div id="veil"></div>
@@ -119,7 +119,7 @@
         <section id="locator" aria-label="切换景别">
           <button class="arrow" id="prev" data-icon="left" aria-label="上一景"></button>
           <button id="location" aria-label="打开选景">
-            <span id="counter">01 <b></b> 22</span>
+            <span id="counter">01 <b></b> 34</span>
             <span id="viewname" aria-live="polite">外滩望浦东</span>
           </button>
           <button class="arrow" id="next" data-icon="right" aria-label="下一景"></button>
@@ -139,9 +139,9 @@
         </div>
         <button id="select" aria-label="选景">
           <span class="thumbs"
-            ><img alt="" src="./views/walkway.webp" /><img alt="" src="./views/taxi.webp" /><img
+            ><img alt="" src="./views/gate.webp?v=banks1" /><img alt="" src="./views/customs.webp?v=banks1" /><img
               alt=""
-              src="./views/orb.webp"
+              src="./views/orb.webp?v=banks1"
           /></span>
           <span id="action">选景</span><span data-icon="up"></span>
         </button>
@@ -152,13 +152,14 @@
       <header>
         <div>
           <p id="eyebrow">上海 · 陆家嘴</p>
-          <h2 id="panelTitle">二十二处机位</h2>
+          <h2 id="panelTitle">三十四处机位</h2>
         </div>
         <button id="close" class="circle" data-icon="close" aria-label="关闭"></button>
       </header>
       <div id="filters" role="group" aria-label="筛选机位" hidden>
         <button data-filter="all" aria-pressed="true">全部</button>
-        <button data-filter="street" aria-pressed="false">街巷与江面</button>
+        <button data-filter="banks" aria-pressed="false">两岸建筑</button>
+        <button data-filter="street" aria-pressed="false">街巷江面</button>
         <button data-filter="tower" aria-pressed="false">地标近景</button>
         <button data-filter="wide" aria-pressed="false">城市全景</button>
       </div>
@@ -166,7 +167,8 @@
     </dialog>
     <template id="help">
       <div class="intro">
-        <p>站在外滩，游船从东方明珠脚下驶过。移到金茂塔冠旁，再从北外滩 W 酒店楼顶眺望陆家嘴。</p>
+        <p>在「环球之窗」透过两道观光廊看东方明珠。打开「选景」里的「两岸建筑」，可近看证券大厦、海关钟楼、和平饭店和外白渡桥。</p>
+        <p><a id="compare" href="./compare/#gate" target="_blank" rel="noopener">拖动查看 15 处建筑的前后对照 ↗</a></p>
         <dl>
           <dt>环览</dt>
           <dd>
@@ -183,8 +185,8 @@
           </dd>
           <dt>观影</dt>
           <dd>
-            《晴昼》《蓝调》《绘夏》各一分钟。点「分镜」可跳到天桥、车流等 14
-            个镜头。在「行人跟拍」中点「观影」，从第 17 秒开始播放。扬声器控制原声《江面风》，空格暂停。退出观影可从当前镜头继续游览。
+            《晴昼》《蓝调》《绘夏》各一分钟。点「分镜」可跳到天桥、车流和两岸地标等 18
+            个镜头。在「行人跟拍」中点「观影」从第 17 秒开始，在「环球之窗」中则从第 30.5 秒开始。扬声器控制原声《江面风》，空格暂停。退出观影可从当前镜头继续游览。
           </dd>
           <dt>快捷键</dt>
           <dd>R 复位，F 全屏，H 或轻点画面隐藏和显示控制栏。</dd>
@@ -194,7 +196,7 @@
           <p>
             四座地标依照建筑形态单独建模。上海中心高 632 米，上海环球金融中心高 492 米，东方明珠高 468
             米，金茂大厦高 420.5
-            米。北外滩机位参照地图楼高与实景照片设置。周边有估算楼高及程序化远景，云端会客厅为概念设计，模型仅供观赏。
+            米。北外滩机位参照地图楼高与实景照片设置。外滩历史建筑、苏州河口和陆家嘴商务楼群结合地图与照片重建，部分楼顶、外墙和亮灯分布为艺术化设计。周边有估算楼高及程序化远景，云端会客厅为概念设计，模型仅供观赏。
           </p>
           <p>
             地理数据 ©
@@ -227,8 +229,8 @@
     </template>
     <noscript>
       请启用 JavaScript 进入三维漫游。也可直接观看
-      <a href="./film.mp4?v=cast3">《晴昼》</a>、<a href="./night.mp4?v=cast3">《蓝调》</a> 或
-      <a href="./anime.mp4?v=cast3">《绘夏》</a>。
+      <a href="./film.mp4?v=banks1">《晴昼》</a>、<a href="./night.mp4?v=banks1">《蓝调》</a> 或
+      <a href="./anime.mp4?v=banks1">《绘夏》</a>。
     </noscript>
   </body>
 </html>
