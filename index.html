@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0c2139" />
-    <title>上海陆家嘴 · 晴昼与蓝调</title>
+    <title>上海陆家嘴 · 晴昼、蓝调与绘夏</title>
     <meta
       name="description"
-      content="从北外滩隔江看东方明珠，沿环形天桥漫步，再从上海中心俯瞰陆家嘴。切换二十一处三维视角，或观看昼夜两部一分钟短片。"
+      content="从北外滩望向东方明珠，沿环形天桥漫步，再从上海中心俯瞰陆家嘴。在晴昼、蓝调夜景与二次元绘夏之间切换，探索二十一处三维视角，或观看三部一分钟短片。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="上海陆家嘴 · 晴昼与蓝调" />
+    <meta property="og:title" content="上海陆家嘴 · 晴昼、蓝调与绘夏" />
     <meta
       property="og:description"
       content="在环形天桥与行人擦肩，跟着出租车穿过陆家嘴，再飞往上海中心塔冠。"
@@ -47,11 +47,11 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-DJ2BuROn.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DyVWQWMR.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-jNDi0Iju.css">
+    <script type="module" crossorigin src="./assets/index-CfgTcR9c.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-yyoCr1f8.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cx5nu5aJ.css">
   </head>
-  <body data-mode="orbit" data-state="loading">
+  <body data-mode="orbit" data-state="loading" data-light="day">
     <main id="city" aria-label="上海陆家嘴三维城市">
       <canvas id="stage" aria-label="三维实景，拖动转动视角，双指或滚轮缩放" tabindex="0"></canvas>
       <picture
@@ -80,14 +80,14 @@
             <div class="edition">上海 · 晴昼</div>
           </div>
         </div>
+        <div id="editions" role="group" aria-label="画面风格">
+          <button id="day" data-icon="sun" aria-label="晴昼" aria-pressed="true">晴昼</button>
+          <button id="night" data-icon="moon" aria-label="蓝调夜景" aria-pressed="false">蓝调</button>
+          <button id="anime" data-icon="sparkle" aria-label="绘夏，二次元风格" aria-pressed="false">
+            绘夏
+          </button>
+        </div>
         <div class="tools">
-          <button
-            class="circle"
-            id="night"
-            data-icon="moon"
-            aria-label="切换蓝调夜景"
-            aria-pressed="false"
-          ></button>
           <button
             class="circle"
             id="sound"
@@ -177,11 +177,13 @@
             天桥机位可沿环形步道行走。用 WASD、方向键或左侧摇杆移动，拖动画面转向。按 E 上升、Q 下降，按住
             Shift 加速。点「地图」可跳到别处。
           </dd>
-          <dt>光线</dt>
-          <dd>点月亮看蓝调夜景，点太阳回到晴昼。观影时切换，进度保持不变。</dd>
+          <dt>风格</dt>
+          <dd>
+            在顶部选择「晴昼」「蓝调」或「绘夏」，从白天切到夜景，或走进二次元的夏日上海。切换时会保留当前视角或影片进度。
+          </dd>
           <dt>观影</dt>
           <dd>
-            白天播放《晴昼》，夜间播放《蓝调》，各一分钟。点「分镜」可跳到天桥、车流等 14
+            《晴昼》《蓝调》《绘夏》各一分钟。点「分镜」可跳到天桥、车流等 14
             个镜头。扬声器控制原声《江面风》，空格暂停。退出观影可从当前镜头继续游览。
           </dd>
           <dt>快捷键</dt>
@@ -225,7 +227,8 @@
     </template>
     <noscript>
       请启用 JavaScript 进入三维漫游。也可直接观看
-      <a href="./film.mp4?v=north21">《晴昼》</a> 或 <a href="./night.mp4?v=north21">《蓝调》</a>。
+      <a href="./film.mp4?v=north21">《晴昼》</a>、<a href="./night.mp4?v=north21">《蓝调》</a> 或
+      <a href="./anime.mp4?v=summer1">《绘夏》</a>。
     </noscript>
   </body>
 </html>

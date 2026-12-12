@@ -1,5 +1,6 @@
-《晴昼》与《蓝调》 · 上海陆家嘴
-两部影片均使用原声《江面风》。
+《晴昼》《蓝调》《绘夏》 · 上海陆家嘴
+三部影片均使用原声《江面风》。
+《绘夏》的云幕、三维花瓣和白鸥由程序生成。描线、分层着色及水光基于本项目三维场景实时绘制。
 建筑场景以 Blender 工程为基础。东方明珠、金茂大厦和上海中心参照设计资料与照片重建。
 北外滩镜头以地图所示的外滩 W 酒店楼顶为取景参考。部分楼高与远景为估算。
 夜景灯光、广告屏图案、概念会客厅、人车和车牌为艺术模拟。画面仅供观赏。
@@ -13,7 +14,7 @@ https://opendatacommons.org/licenses/odbl/1-0/
 地理摘录与本网页同目录的 district.json.gz 中提供。记录格式为类别、OSM 编号、属性和局部平面坐标组。
 原点为东经 121.5°、北纬 31.238°。东向米数为经差乘以 95265，北向米数为纬差乘以 110877。
 
-天空和室内贴图来自 Poly Haven (CC0)
+晴昼、蓝调的天空和室内贴图来自 Poly Haven (CC0)
 https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
 https://polyhaven.com/a/rosewood_veneer1
 https://polyhaven.com/a/granite_tile
