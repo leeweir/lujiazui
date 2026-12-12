@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c2139" />
+    <title>上海陆家嘴 · 晴昼</title>
+    <meta
+      name="description"
+      content="从外滩出发，越过黄浦江，穿行于陆家嘴的摩天楼之间。自由切换十一处三维视角，走进云端会客厅，或观看一分钟短片《晴昼》。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="上海陆家嘴 · 晴昼" />
+    <meta property="og:description" content="从外滩到云端会客厅，十一处机位带你飞越陆家嘴。" />
+    <meta property="og:url" content="https://leeweir.github.io/lujiazui/" />
+    <meta property="og:image" content="https://leeweir.github.io/lujiazui/cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./skyline.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="./portrait.webp"
+      media="(max-aspect-ratio: 5/6)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./stills/bund.webp"
+      media="(min-aspect-ratio: 5/6)"
+      fetchpriority="high"
+    />
+    <script>
+      if (location.hostname === 'leeweir.github.io') {
+        const tracker = document.createElement('script')
+        tracker.src = 'https://cloud.umami.is/script.js'
+        tracker.async = true
+        Object.assign(tracker.dataset, {
+          websiteId: 'b72a1b50-0b5a-4d61-a9f5-d3878d826048',
+          tag: 'lujiazui',
+          domains: 'leeweir.github.io',
+          excludeSearch: 'true',
+          excludeHash: 'true',
+        })
+        document.head.append(tracker)
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-MynOqy1_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BlQO9gkK.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bec2g-or.css">
+  </head>
+  <body data-mode="orbit" data-state="loading">
+    <main id="city" aria-label="上海陆家嘴三维城市">
+      <canvas id="stage" aria-label="三维实景，拖动转动视角，双指或滚轮缩放" tabindex="0"></canvas>
+      <picture
+        ><source id="portrait" srcset="./portrait.webp" media="(max-aspect-ratio: 5/6)" />
+        <img
+          fetchpriority="high"
+          id="poster"
+          src="./stills/bund.webp"
+          alt="外滩望向陆家嘴，东方明珠和三座摩天楼倒映在黄浦江上"
+      /></picture>
+      <video
+        id="film"
+        playsinline
+        webkit-playsinline
+        preload="none"
+        poster="./stills/bund.webp"
+        aria-label="晴昼，一分钟无对白短片"
+      ></video>
+      <div id="vignette"></div>
+      <div id="veil"></div>
+      <header class="hud top">
+        <div class="identity">
+          <img src="./skyline.svg" alt="" width="41" height="47" />
+          <div>
+            <h1>陆家嘴</h1>
+            <div class="edition">上海 · 晴昼</div>
+          </div>
+        </div>
+        <div class="tools">
+          <button
+            class="circle"
+            id="night"
+            data-icon="moon"
+            aria-label="切换蓝调夜景"
+            aria-pressed="false"
+          ></button>
+          <button
+            class="circle"
+            id="sound"
+            data-icon="mute"
+            aria-label="开启原声"
+            aria-pressed="false"
+          ></button>
+          <button class="circle" id="reset" data-icon="reset" aria-label="复位视角"></button>
+          <button class="circle" id="guide" data-icon="info" aria-label="游览说明"></button>
+          <button class="circle" id="full" data-icon="full" aria-label="全屏"></button>
+        </div>
+      </header>
+      <div id="loading" role="status">
+        <span>正在载入陆家嘴</span><span id="percent">0%</span>
+        <div class="track"><i></i></div>
+      </div>
+      <div id="notice" hidden>当前为图览模式 <button id="retry">重试三维加载</button></div>
+      <div id="toast" role="status"></div>
+      <div id="pad" class="hud" aria-label="拖动摇杆移动"><i></i></div>
+      <div class="hud" id="elevation">
+        <button id="rise" class="circle" data-icon="up" aria-label="上升"></button>
+        <span id="height"></span>
+        <button id="descend" class="circle" data-icon="down" aria-label="下降"></button>
+      </div>
+      <a
+        id="credit"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://www.openstreetmap.org/copyright"
+        >© OpenStreetMap contributors</a
+      >
+      <footer class="hud bottom">
+        <section id="locator" aria-label="切换景别">
+          <button class="arrow" id="prev" data-icon="left" aria-label="上一景"></button>
+          <button id="location" aria-label="打开选景">
+            <span id="counter">01 <b></b> 11</span>
+            <span id="viewname" aria-live="polite">外滩望浦东</span>
+          </button>
+          <button class="arrow" id="next" data-icon="right" aria-label="下一景"></button>
+        </section>
+        <div id="modes" role="group" aria-label="游览方式">
+          <button id="orbit" data-icon="orbit" aria-pressed="true">环览</button>
+          <button id="walk" data-icon="walk" aria-pressed="false">漫游</button>
+          <button id="watch" data-icon="play" aria-pressed="false">观影</button>
+        </div>
+        <div id="transport">
+          <button id="pause" aria-label="暂停" data-icon="pause"></button>
+          <span id="elapsed">00:00</span>
+          <input id="time" type="range" min="0" max="60" step="0.05" value="0" aria-label="影片进度" />
+          <span>01:00</span>
+          <button id="leave">退出观影</button>
+        </div>
+        <button id="select" aria-label="选景">
+          <span class="thumbs"
+            ><img alt="" src="./views/pearl.webp" /><img alt="" src="./views/lounge.webp" /><img
+              alt=""
+              src="./views/city.webp"
+          /></span>
+          <span id="action">选景</span><span data-icon="up"></span>
+        </button>
+      </footer>
+      <button id="reveal" class="circle" data-icon="eye" aria-label="显示控制栏"></button>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <header>
+        <div>
+          <p id="eyebrow">上海 · 陆家嘴</p>
+          <h2 id="panelTitle">十一处机位</h2>
+        </div>
+        <button id="close" class="circle" data-icon="close" aria-label="关闭"></button>
+      </header>
+      <div id="contents"></div>
+    </dialog>
+    <template id="help">
+      <div class="intro">
+        <p>站在外滩，游船从东方明珠脚下驶过。移到金茂塔冠旁，再从 303 米高的会客厅望向江对岸。</p>
+        <dl>
+          <dt>环览</dt>
+          <dd>拖动旋转，滚轮或双指缩放。按左右方向键或点「选景」切换机位。城市峡谷和会客厅可原地环视。</dd>
+          <dt>漫游</dt>
+          <dd>
+            用 WASD、方向键或左侧摇杆移动，拖动画面转向。按 E 上升、Q 下降，按住 Shift
+            加速。点「地图」可跳到别处。
+          </dd>
+          <dt>光线</dt>
+          <dd>点月亮看蓝调夜景，点太阳回到晴昼。夜景是为网页制作的灯光效果。</dd>
+          <dt>观影</dt>
+          <dd>
+            播放一分钟短片《晴昼》。扬声器控制原声《江面风》，空格暂停。退出观影可从当前镜头继续游览。
+          </dd>
+          <dt>快捷键</dt>
+          <dd>R 复位，F 全屏，H 或轻点画面隐藏和显示控制栏。</dd>
+        </dl>
+        <details>
+          <summary>建筑、数据与署名</summary>
+          <p>
+            四座地标依照建筑形态单独建模。上海中心高 632 米，上海环球金融中心高 492 米，东方明珠高 468
+            米，金茂大厦高 420.5 米。周边有估算楼高及程序化远景，云端会客厅为概念设计，模型仅供观赏。
+          </p>
+          <p>
+            地理数据 ©
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+              >OpenStreetMap contributors</a
+            >，取自
+            <a
+              href="https://download.geofabrik.de/asia/china/shanghai/index.html"
+              target="_blank"
+              rel="noopener"
+              >Geofabrik 上海摘录</a
+            >。<a download href="./district.json.gz">项目地理摘录</a>按
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener"
+              >ODbL 1.0</a
+            >
+            提供。
+          </p>
+          <p>
+            天空、木纹和石材来自
+            <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven</a>，采用 CC0
+            许可。短片由 Blender 渲染，实时画面使用 Three.js。<a
+              href="./credits.txt"
+              target="_blank"
+              rel="noopener"
+              >素材与软件许可</a
+            >
+          </p>
+        </details>
+      </div>
+    </template>
+    <noscript>请启用 JavaScript 进入三维漫游。<a href="./film.mp4">观看短片</a></noscript>
+  </body>
+</html>
