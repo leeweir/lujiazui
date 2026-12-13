@@ -7,13 +7,13 @@
     <title>上海陆家嘴 · 晴昼、蓝调与绘夏</title>
     <meta
       name="description"
-      content="透过环球金融中心的天窗看东方明珠，沿黄浦江游览陆家嘴、外滩和苏州河口。在晴昼、蓝调夜景与二次元绘夏之间切换，探索四十处三维视角，或观看三部一分钟短片。"
+      content="透过环球金融中心的天窗看东方明珠，沿黄浦江游览陆家嘴、外滩和苏州河口。向北前往瑞虹天地、招商虹玺和和平公园。在晴昼、蓝调夜景与二次元绘夏之间切换，探索四十八处三维视角，或观看三部一分钟短片和瑞虹篇。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="上海陆家嘴 · 晴昼、蓝调与绘夏" />
     <meta
       property="og:description"
-      content="穿过陆家嘴，近看环球金融中心的双弧幕墙、外滩的海关大钟和苏州河口的外白渡桥。"
+      content="穿过陆家嘴、外滩和苏州河口，去虹口看瑞虹天地、招商虹玺和和平公园。"
     />
     <meta property="og:url" content="https://leeweir.github.io/lujiazui/" />
     <meta property="og:image" content="https://leeweir.github.io/lujiazui/cover.jpg?v=blocks1" />
@@ -47,9 +47,9 @@
         document.head.append(tracker)
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Bysw09-i.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BSM92JV7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-sFXpEju1.css">
+    <script type="module" crossorigin src="./assets/index-CSpD2YUy.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BWfrI799.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BzODgmlD.css">
   </head>
   <body data-mode="orbit" data-state="loading" data-light="day">
     <main id="city" aria-label="上海陆家嘴三维城市">
@@ -119,7 +119,7 @@
         <section id="locator" aria-label="切换景别">
           <button class="arrow" id="prev" data-icon="left" aria-label="上一景"></button>
           <button id="location" aria-label="打开选景">
-            <span id="counter">01 <b></b> 40</span>
+            <span id="counter">01 <b></b> 48</span>
             <span id="viewname" aria-live="polite">外滩望浦东</span>
           </button>
           <button class="arrow" id="next" data-icon="right" aria-label="下一景"></button>
@@ -133,7 +133,7 @@
           <button id="pause" aria-label="暂停" data-icon="pause"></button>
           <span id="elapsed">00:00</span>
           <input id="time" type="range" min="0" max="60" step="0.05" value="0" aria-label="影片进度" />
-          <span>01:00</span>
+          <span id="reelLength">01:00</span>
           <button id="chapters" aria-label="打开影片分镜">分镜</button>
           <button id="leave">退出观影</button>
         </div>
@@ -152,13 +152,14 @@
       <header>
         <div>
           <p id="eyebrow">上海 · 陆家嘴</p>
-          <h2 id="panelTitle">四十处机位</h2>
+          <h2 id="panelTitle">四十八处机位</h2>
         </div>
         <a hidden id="galleryCompare" href="./compare/#riverhomes" target="_blank" rel="noopener">前后对照 ↗</a>
         <button id="close" class="circle" data-icon="close" aria-label="关闭"></button>
       </header>
       <div id="filters" role="group" aria-label="筛选机位" hidden>
         <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="rui" aria-pressed="false">瑞虹片区</button>
         <button data-filter="district" aria-pressed="false">航拍街区</button>
         <button data-filter="banks" aria-pressed="false">两岸建筑</button>
         <button data-filter="street" aria-pressed="false">街巷江面</button>
@@ -169,6 +170,8 @@
     </dialog>
     <template id="help">
       <div class="intro">
+        <p><a data-rui-link="ruihong" href="#ruihong">瑞虹天地</a> · <a data-rui-link="hongxi" href="#hongxi">招商虹玺</a> · <a data-rui-link="heping" href="#heping">和平公园</a> · <a id="ruiMovie" href="#rui-film">播放瑞虹篇</a></p>
+        <p>打开「选景」里的「瑞虹片区」，可从瑞虹企业天地双塔一路看到和平公园湖心亭。在这些机位点「观影」可观看 20 秒瑞虹篇，点「分镜」跳转到对应地点。</p>
         <p>打开「选景」里的「航拍街区」，从浦东群峰飞到外滩后街。切换晴昼、蓝调和绘夏，观察玻璃幕墙、住宅阳台、石材窗框和里弄红瓦。</p>
         <p><a id="compare" href="./compare/#riverhomes" target="_blank" rel="noopener">拖动查看 21 处建筑与街区的前后对照 ↗</a></p>
         <dl>
@@ -187,7 +190,7 @@
           </dd>
           <dt>观影</dt>
           <dd>
-            《晴昼》《蓝调》《绘夏》各一分钟。点「分镜」可跳到天桥、车流和两岸地标等 22
+            陆家嘴篇的《晴昼》《蓝调》《绘夏》各一分钟。点「分镜」可跳到天桥、车流和两岸地标等 22
             个镜头。在「行人跟拍」中点「观影」从第 17 秒开始，在「环球之窗」中则从第 30.5 秒开始。扬声器控制原声《江面风》，空格暂停。退出观影可从当前镜头继续游览。
           </dd>
           <dt>快捷键</dt>
@@ -219,7 +222,7 @@
           <p>
             天空、木纹和石材来自
             <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven</a>，采用 CC0
-            许可。行人头部使用 <a href="https://static.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">MakeHuman 核心资产</a>（CC0）。影片结合 Blender 和 Three.js 渲染。人物、车牌、公交班次及部分建筑细节均为创作设定。<a
+            许可。行人头部使用 <a href="https://static.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">MakeHuman 核心资产</a>（CC0）。影片结合 Blender 和 Three.js 渲染。瑞虹的楼高、立面、花木和灯光参考公开照片及地图估算。人物、车牌、公交班次及部分建筑细节均为创作设定。<a
               href="./credits.txt"
               target="_blank"
               rel="noopener"
@@ -233,6 +236,7 @@
       请启用 JavaScript 进入三维漫游。也可直接观看
       <a href="./film.mp4?v=blocks1">《晴昼》</a>、<a href="./night.mp4?v=blocks1">《蓝调》</a> 或
       <a href="./anime.mp4?v=blocks1">《绘夏》</a>。
+      瑞虹篇可直接观看 <a href="./rui/day.mp4?v=rui1">晴昼</a>、<a href="./rui/night.mp4?v=rui1">蓝调</a> 或 <a href="./rui/anime.mp4?v=rui1">绘夏</a>。
     </noscript>
   </body>
 </html>
