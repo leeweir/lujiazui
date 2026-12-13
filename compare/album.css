@@ -183,8 +183,25 @@ nav button,
   height: 100%;
   margin: 0;
 }
+#images img {
+  transform-origin: 0 0;
+  transform: var(--pose, none);
+}
 #images img:last-child {
-  clip-path: inset(0 calc(100% - var(--frac)) 0 0);
+  clip-path: inset(0 var(--inset, 58%) 0 0);
+}
+#pan {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: 0;
+}
+#pan:active {
+  cursor: grabbing;
+}
+#pan.split {
+  cursor: ew-resize;
 }
 #status {
   display: grid;
@@ -284,11 +301,37 @@ nav button,
   letter-spacing: 0.02em;
   max-width: 56em;
 }
-#ref {
-  display: inline-block;
+#zoom {
+  min-width: 42px;
+  height: 32px;
+  border: 1px solid #49606e;
+  border-radius: 8px;
+  font: 15px/1.2 sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#zoom[data-active] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
   margin-top: 9px;
   color: var(--accent);
   font-size: 13px;
+}
+.links a {
+  padding: 5px 0;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+#movie {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 aside {
   display: flex;
@@ -376,7 +419,7 @@ body.focus {
 }
 .focus .title,
 .focus #note,
-.focus #ref,
+.focus .links,
 .focus header,
 .focus aside,
 .focus footer {
@@ -493,13 +536,19 @@ body.focus {
   .bar {
     margin: 5px 0 12px;
     padding-bottom: 5px;
-    justify-content: space-between;
+    gap: 6px;
+  }
+  #zoom {
+    margin-left: auto;
   }
   #note {
     font-size: 14px;
   }
 }
 @media (max-width: 355px) {
+  .modes button {
+    padding-inline: 9px;
+  }
   .brand span {
     display: none;
   }

@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0c1925" />
-    <title>两岸建筑对照 · 上海陆家嘴</title>
+    <title>街区与两岸建筑对照 · 上海陆家嘴</title>
     <link rel="icon" type="image/svg+xml" href="../skyline.svg" />
-    <link rel="stylesheet" href="./album.css" />
-    <script defer src="./album.js"></script>
+    <link rel="stylesheet" href="./album.css?v=blocks1" />
+    <script defer src="./album.js?v=blocks1"></script>
   </head>
   <body>
     <header>
@@ -21,14 +21,14 @@
         ><button data-mode="night" aria-pressed="false">蓝调</button
         ><button data-mode="anime" aria-pressed="false">绘夏</button>
       </div>
-      <a id="tour" href="../#gate">进入三维 <span aria-hidden="true">↗</span></a>
+      <a id="tour" href="../#riverhomes">进入三维 <span aria-hidden="true">↗</span></a>
     </header>
     <main>
       <div class="left">
         <div class="title">
           <div>
-            <div class="index"><b id="num">01</b> / 15 <i></i> <span id="region">浦东</span></div>
-            <h1 id="name">环球金融中心</h1>
+            <div class="index"><b id="num">01</b> / 21 <i></i> <span id="region">浦东</span></div>
+            <h1 id="name">浦东滨江住区</h1>
           </div>
           <nav aria-label="切换建筑">
             <button id="prev" aria-label="上一处">←</button><button id="next" aria-label="下一处">→</button>
@@ -39,6 +39,7 @@
           <span class="badge old">原模型</span><span class="badge new">精修模型</span>
           <div id="line"><span aria-hidden="true">‹ ›</span></div>
           <input id="wipe" type="range" min="0" max="100" value="42" aria-label="拖动比较两版模型" />
+          <div id="pan" aria-label="拖动看局部，方向键平移，拖动白线比较" tabindex="0" hidden></div>
           <div id="status" role="status">正在载入</div>
         </div>
         <div class="bar">
@@ -47,6 +48,7 @@
             ><button data-wipe="0">精修</button>
           </div>
           <small id="tip">拖动竖线对照两版</small>
+          <button id="zoom" aria-label="放大至两倍" title="放大两版看细节">1×</button>
           <button id="expand" aria-label="放大对照图">
             <svg
               width="18"
@@ -63,7 +65,13 @@
           </button>
         </div>
         <p id="note"></p>
-        <a id="ref" rel="noopener noreferrer" target="_blank">实景参考 ↗</a>
+        <div class="links">
+          <a id="ref" rel="noopener noreferrer" target="_blank">实景参考 ↗</a>
+          <a id="movie" href="./districts.mp4?v=blocks1" rel="noopener" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11Z"/></svg>
+            三版航拍对照短片
+          </a>
+        </div>
       </div>
       <aside>
         <h2>建筑索引</h2>
@@ -71,7 +79,7 @@
       </aside>
     </main>
     <footer>
-      两版模型采用相同机位、焦距与时刻。楼顶设备、材质和亮灯分布含艺术化处理。<a href="../credits.txt"
+      前六景与上版比较，其余地标与重建前比较。机位、焦距与时刻一致。楼顶设备、材质和亮灯分布含艺术化处理。<a href="../credits.txt"
         >数据与署名</a
       >
       · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
